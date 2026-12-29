@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="2677" viewBox="0 0 1640 2677" role="img" aria-labelledby="title desc"><title id="title">图书管理系统 · 函数调用图</title><desc id="desc">按程序入口、七项菜单、B+ 树插入与删除、公共辅助函数四部分展示直接调用和递归。蓝色为成员 C，橙色为成员 B，绿色为成员 A。</desc>
+<defs><marker id="arr" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11Z" fill="#516D85"/></marker><marker id="rec" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11Z" fill="#9B4390"/></marker></defs>
+<rect x="0" y="0" width="1640" height="2677" rx="0" fill="#F3F7FA" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1640" height="149" rx="0" fill="#132C43" stroke="none" stroke-width="1.5"/>
+<path fill="none" d="M105 55V73 M72 84V73H138V84 M105 73V84" stroke="#8FE5D1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="81" y="34" width="48" height="23" rx="5" fill="#D9EAFD" stroke="none" stroke-width="1.5"/>
+<rect x="59" y="84" width="26" height="22" rx="4" fill="#76E2C6" stroke="none" stroke-width="1.5"/>
+<rect x="92" y="84" width="26" height="22" rx="4" fill="#76E2C6" stroke="none" stroke-width="1.5"/>
+<rect x="125" y="84" width="26" height="22" rx="4" fill="#76E2C6" stroke="none" stroke-width="1.5"/>
+<text x="185" y="68.28" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="42" font-weight="700" fill="#FFFFFF" data-max="0">图书管理系统 · 函数调用图</text>
+<text x="187" y="112.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="500" fill="#B9D4E8" data-max="0">M 阶 B+ 树    /    终端交互与文件持久化</text>
+<rect x="860" y="35" width="32" height="32" rx="7" fill="#75DFC6" stroke="none" stroke-width="1.5"/>
+<text x="876" y="58.480000000000004" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#132C43" data-max="0">A</text>
+<text x="903" y="58.14" text-anchor="start" font-family="Consolas, monospace" font-size="21" font-weight="600" fill="#FFFFFF" data-max="0">base.h · base.cpp</text>
+<rect x="1152" y="35" width="32" height="32" rx="7" fill="#FDB485" stroke="none" stroke-width="1.5"/>
+<text x="1168" y="58.480000000000004" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#132C43" data-max="0">B</text>
+<text x="1195" y="58.14" text-anchor="start" font-family="Consolas, monospace" font-size="21" font-weight="600" fill="#FFFFFF" data-max="0">insert_delete.cpp</text>
+<rect x="1428" y="35" width="32" height="32" rx="7" fill="#A5C8FF" stroke="none" stroke-width="1.5"/>
+<text x="1444" y="58.480000000000004" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#132C43" data-max="0">C</text>
+<text x="1471" y="58.14" text-anchor="start" font-family="Consolas, monospace" font-size="21" font-weight="600" fill="#FFFFFF" data-max="0">main.cpp</text>
+<path fill="none" d="M858 105H911 M902 99L911 105L902 111" stroke="#D5E3EF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="929" y="111.46000000000001" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#D5E3EF" data-max="0">调用或回调</text>
+<path fill="none" d="M1081 105H1134" stroke="#FEABE8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 7"/>
+<path fill="none" d="M1125 99L1134 105L1125 111" stroke="#FEABE8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1150" y="111.46000000000001" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#D5E3EF" data-max="0">递归调用</text>
+<text x="1308" y="111.46000000000001" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#D5E3EF" data-max="0">并列函数按条件调用</text>
+<rect x="52" y="178" width="58" height="40" rx="8" fill="#132C43" stroke="none" stroke-width="1.5"/>
+<text x="81" y="206.16" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#FFFFFF" data-max="0">01</text>
+<text x="128" y="208.2" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#132C43" data-max="0">程序入口与文件读写</text>
+<text x="1585" y="204.8" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" fill="#435F74" data-max="0">main() 负责启动、菜单循环和自动保存</text>
+<rect x="36" y="236" width="1568" height="324" rx="17" fill="#FFFFFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<rect x="61" y="350" width="167" height="92" rx="10" fill="#132C43" stroke="#132C43" stroke-width="1.5"/>
+<text x="144.5" y="392.86" text-anchor="middle" font-family="Consolas, monospace" font-size="29" font-weight="700" fill="#FFFFFF" data-max="154">main()</text>
+<text x="144.5" y="419.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#D2E7F3" data-max="154">程序入口</text>
+<path fill="none" d="M232 396H267 M267 292V500" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M268 292H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path fill="none" d="M600 292H653" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path fill="none" d="M268 396H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path fill="none" d="M600 396H653" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path fill="none" d="M268 500H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path fill="none" d="M600 500H653" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="309" y="253" width="287" height="78" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="452.5" y="286.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="274">loadInitialData()</text>
+<text x="452.5" y="315.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="274">启动时导入</text>
+<rect x="657" y="253" width="266" height="78" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="790" y="286.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="253">readCatalog()</text>
+<text x="790" y="315.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="253">校验书目和在借记录</text>
+<path fill="none" d="M927 292H974" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="978" y="253" width="598" height="78" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1034" y="282.14" text-anchor="start" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#1D52A3" data-max="0">splitFields()  parseNumber()</text>
+<text x="1380" y="282.14" text-anchor="start" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#086557" data-max="0">parseDate()</text>
+<text x="1277" y="314.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#1D52A3" data-max="0">findBook()    addBook()    borrowBook()</text>
+<rect x="309" y="357" width="287" height="78" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="452.5" y="390.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="274">printMenu()</text>
+<text x="452.5" y="419.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="274">每轮显示菜单</text>
+<rect x="657" y="357" width="266" height="78" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="790" y="390.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="253">printSummary()</text>
+<text x="790" y="419.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="253">按种类与册数统计</text>
+<text x="979" y="387.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="600" fill="#132C43" data-max="0">菜单选项由 main() 调用 askInt() 读取</text>
+<text x="979" y="420.8" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" fill="#435F74" data-max="0">选项 1 至 7 的调用路径见下方，选项 0 退出。</text>
+<rect x="309" y="461" width="287" height="78" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="452.5" y="494.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="274">saveToFile()</text>
+<text x="452.5" y="523.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="274">选项 1–4 成功后调用</text>
+<rect x="657" y="461" width="266" height="78" rx="10" fill="#E5F6F1" stroke="#90D2C1" stroke-width="1.5"/>
+<text x="790" y="494.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#086557" data-max="253">forEachBook()</text>
+<text x="790" y="523.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="253">按书号升序遍历</text>
+<path fill="none" d="M927 500H974" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="978" y="461" width="231" height="78" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="1093.5" y="494.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="218">writeBook()</text>
+<text x="1093.5" y="523.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="218">逐书写入借阅信息</text>
+<path fill="none" d="M1213 500H1261" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="1265" y="461" width="311" height="78" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1420.5" y="490.98" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#1D52A3" data-max="295">writeField()</text>
+<text x="1420.5" y="523.98" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#086557" data-max="295">BorrowList::first()</text>
+<text x="65" y="593.8" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" fill="#435F74" data-max="0">读取顺序    data.txt  →  initial_books.txt  →  空库</text>
+<text x="1576" y="593.46" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="0">保存时先写 data.txt.tmp，成功后替换 data.txt。失败时退出前重试。</text>
+<rect x="52" y="631" width="58" height="40" rx="8" fill="#132C43" stroke="none" stroke-width="1.5"/>
+<text x="81" y="659.16" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#FFFFFF" data-max="0">02</text>
+<text x="128" y="661.2" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#132C43" data-max="0">主菜单的七条调用路径</text>
+<text x="1585" y="657.8" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" fill="#435F74" data-max="0">选项 1–4 完成后 main() 总会调用 displayTree()，包括业务失败时</text>
+<rect x="36" y="692" width="1568" height="682" rx="17" fill="#FFFFFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="66" y="729.8" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" fill="#435F74" data-max="0">选项与功能</text>
+<text x="259" y="729.8" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" fill="#435F74" data-max="0">main() 调用的入口</text>
+<text x="620" y="729.8" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" fill="#435F74" data-max="0">下一层调用</text>
+<text x="954" y="729.8" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="600" fill="#435F74" data-max="0">下游函数与调用条件</text>
+<path fill="none" d="M64 750H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="780" width="30" height="30" rx="7" fill="#2359AC" stroke="none" stroke-width="1.5"/>
+<text x="82" y="802.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#FFFFFF" data-max="0">1</text>
+<text x="111" y="802.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="650" fill="#132C43" data-max="0">采编入库</text>
+<rect x="254" y="768" width="300" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="404" y="802.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="287">menuAddBook()</text>
+<path fill="none" d="M558 795H612" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="616" y="768" width="255" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="743.5" y="802.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="242">addBook()</text>
+<path fill="none" d="M875 795H931" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="951" y="788.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="0">Search()</text>
+<text x="1141" y="788.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#9D4317" data-max="0">Insert()</text>
+<text x="951" y="818.46" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="622">新书调用 Insert()，已有书只增加库存</text>
+<path fill="none" d="M64 839.5H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="869" width="30" height="30" rx="7" fill="#2359AC" stroke="none" stroke-width="1.5"/>
+<text x="82" y="891.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#FFFFFF" data-max="0">2</text>
+<text x="111" y="891.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="650" fill="#132C43" data-max="0">清除库存</text>
+<rect x="254" y="857" width="300" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="404" y="891.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="287">menuRemoveBook()</text>
+<path fill="none" d="M558 884H612" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="616" y="857" width="255" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="743.5" y="891.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="242">removeBook()</text>
+<path fill="none" d="M875 884H931" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="951" y="877.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="0">findBook()</text>
+<text x="1141" y="877.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#9D4317" data-max="0">Delete()</text>
+<text x="951" y="907.46" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="622">有在借记录时拒绝注销</text>
+<path fill="none" d="M64 928.5H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="958" width="30" height="30" rx="7" fill="#2359AC" stroke="none" stroke-width="1.5"/>
+<text x="82" y="980.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#FFFFFF" data-max="0">3</text>
+<text x="111" y="980.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="650" fill="#132C43" data-max="0">图书借阅</text>
+<rect x="254" y="946" width="300" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="404" y="980.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="287">menuBorrowBook()</text>
+<path fill="none" d="M558 973H612" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="616" y="946" width="255" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="743.5" y="980.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="242">borrowBook()</text>
+<path fill="none" d="M875 973H931" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="951" y="966.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="0">Search()</text>
+<text x="1141" y="966.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#086557" data-max="0">BorrowList::append()</text>
+<text x="951" y="996.46" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="622">每次登记一本，重复借阅会被拒绝</text>
+<path fill="none" d="M64 1017.5H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="1047" width="30" height="30" rx="7" fill="#2359AC" stroke="none" stroke-width="1.5"/>
+<text x="82" y="1069.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#FFFFFF" data-max="0">4</text>
+<text x="111" y="1069.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="650" fill="#132C43" data-max="0">图书归还</text>
+<rect x="254" y="1035" width="300" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="404" y="1069.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="287">menuReturnBook()</text>
+<path fill="none" d="M558 1062H612" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="616" y="1035" width="255" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="743.5" y="1069.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="242">returnBook()</text>
+<path fill="none" d="M875 1062H931" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="951" y="1055.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="0">Search()</text>
+<text x="1141" y="1055.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#086557" data-max="0">BorrowList::remove()</text>
+<text x="951" y="1085.46" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="622">按书证号移除借阅记录，现存量加一</text>
+<path fill="none" d="M64 1106.5H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="1136" width="30" height="30" rx="7" fill="#526D86" stroke="none" stroke-width="1.5"/>
+<text x="82" y="1158.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#FFFFFF" data-max="0">5</text>
+<text x="111" y="1158.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="650" fill="#132C43" data-max="0">按书号查询</text>
+<rect x="254" y="1124" width="300" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="404" y="1158.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="287">menuSearchBook()</text>
+<path fill="none" d="M558 1151H612" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="616" y="1124" width="255" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="743.5" y="1158.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="242">findBook()</text>
+<path fill="none" d="M875 1151H931" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="951" y="1144.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="618">Search()</text>
+<text x="951" y="1174.46" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="622">菜单另调 printBook() 和 BorrowList::print()</text>
+<path fill="none" d="M64 1195.5H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="1225" width="30" height="30" rx="7" fill="#526D86" stroke="none" stroke-width="1.5"/>
+<text x="82" y="1247.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#FFFFFF" data-max="0">6</text>
+<text x="111" y="1247.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="650" fill="#132C43" data-max="0">查看全部</text>
+<rect x="254" y="1213" width="300" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="404" y="1247.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="287">listBooks()</text>
+<path fill="none" d="M558 1240H612" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="616" y="1213" width="255" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="743.5" y="1247.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="242">Ascend()</text>
+<path fill="none" d="M875 1240H931" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="951" y="1233.82" text-anchor="start" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#086557" data-max="618">forEachBook()</text>
+<text x="951" y="1263.46" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="622">对每种书回调 printBook()</text>
+<path fill="none" d="M64 1284.5H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="67" y="1314" width="30" height="30" rx="7" fill="#526D86" stroke="none" stroke-width="1.5"/>
+<text x="82" y="1336.14" text-anchor="middle" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#FFFFFF" data-max="0">7</text>
+<text x="111" y="1336.48" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="650" fill="#132C43" data-max="0">显示树结构</text>
+<rect x="254" y="1302" width="300" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="404" y="1336.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="287">displayTree()</text>
+<path fill="none" d="M558 1329H612" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="616" y="1302" width="255" height="54" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="743.5" y="1336.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#1D52A3" data-max="242">display()</text>
+<path fill="none" d="M875 1329H931" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="951" y="1322.14" text-anchor="start" font-family="Consolas, monospace" font-size="21" font-weight="700" fill="#1D52A3" data-max="618">getHeight()    printTree()    printLeafChain()</text>
+<text x="951" y="1352.46" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="622">递归打印父子关系，再沿叶子链表输出</text>
+<text x="63" y="1411.8" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" fill="#435F74" data-max="0">选项 1–5 均调用 findBook() 查询书号。选项 1–4 成功后还调用 printChange() 显示库存变化。</text>
+<rect x="52" y="1446" width="58" height="40" rx="8" fill="#132C43" stroke="none" stroke-width="1.5"/>
+<text x="81" y="1474.16" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#FFFFFF" data-max="0">03</text>
+<text x="128" y="1476.2" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#132C43" data-max="0">B+ 树如何调整节点</text>
+<text x="1585" y="1472.8" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" fill="#435F74" data-max="0">两条路径都用 findLeaf() 定位叶子，再用 findPosition() 确定下标</text>
+<rect x="36" y="1506" width="768" height="585" rx="17" fill="#FFFFFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<rect x="832" y="1506" width="772" height="585" rx="17" fill="#FFFFFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="64" y="1554.84" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#9D4317" data-max="0">插入与分裂</text>
+<text x="774" y="1552.46" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="0">新书号进入叶子</text>
+<text x="860" y="1554.84" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#9D4317" data-max="0">删除与下溢</text>
+<text x="1576" y="1552.46" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="0">注销时释放对应的图书对象</text>
+<rect x="113" y="1588" width="265" height="74" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="245.5" y="1619.48" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="252">Insert()</text>
+<text x="245.5" y="1648.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="252">插入叶子记录</text>
+<path fill="none" d="M382 1625H426" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="430" y="1587" width="345" height="76" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="602.5" y="1615.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">insertLeafEntry()</text>
+<text x="602.5" y="1647.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">createNode()  linkLeafAfter()</text>
+<rect x="113" y="1718" width="265" height="74" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="245.5" y="1749.48" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="252">splitLeaf()</text>
+<text x="245.5" y="1778.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="252">复制右叶最小书号</text>
+<path fill="none" d="M382 1755H426" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="430" y="1708" width="345" height="94" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="602.5" y="1734.4666666666667" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">createNode()</text>
+<text x="602.5" y="1761.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">insertLeafEntry()</text>
+<text x="602.5" y="1789.1333333333332" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">linkLeafAfter()</text>
+<rect x="113" y="1848" width="265" height="74" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="245.5" y="1879.48" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="252">insertIntoParent()</text>
+<text x="245.5" y="1908.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="252">把分隔键写入父节点</text>
+<path fill="none" d="M382 1885H426" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="430" y="1838" width="345" height="94" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="602.5" y="1864.4666666666667" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">findChildIndex()</text>
+<text x="602.5" y="1891.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">insertInternalEntry()</text>
+<text x="602.5" y="1919.1333333333332" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">createNode()</text>
+<rect x="113" y="1978" width="265" height="74" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="245.5" y="2009.48" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="252">splitInternal()</text>
+<text x="245.5" y="2038.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="252">向上提升中间分隔键</text>
+<path fill="none" d="M382 2015H426" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="430" y="1977" width="345" height="76" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="602.5" y="2005.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">createNode()</text>
+<text x="602.5" y="2037.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="329">insertInternalEntry()</text>
+<path fill="none" d="M245 1665V1714" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="263" y="1696.12" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#435F74" data-max="0">叶子上溢</text>
+<path fill="none" d="M245 1795V1844" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="263" y="1826.12" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#435F74" data-max="0">分裂后</text>
+<path fill="none" d="M245 1925V1974" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="263" y="1956.12" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#435F74" data-max="0">父节点上溢</text>
+<path fill="none" d="M109 2015 H71 V1885 H109" stroke="#9B4390" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rec)" stroke-dasharray="8 7"/>
+<text x="596" y="1693.78" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="500" fill="#435F74" data-max="0">空树才创建首个叶子并接入链表</text>
+<text x="602" y="1955.78" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="500" fill="#435F74" data-max="0">原根分裂时创建新根</text>
+<rect x="874" y="1588" width="265" height="74" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="1006.5" y="1619.82" text-anchor="middle" font-family="Consolas, monospace" font-size="23" font-weight="700" fill="#9D4317" data-max="252">Delete()</text>
+<text x="1006.5" y="1648.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="252">删除叶子记录</text>
+<path fill="none" d="M1143 1625H1188" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="1192" y="1587" width="383" height="76" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1383.5" y="1615.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="367">removeLeafEntry()</text>
+<text x="1383.5" y="1647.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9D4317" data-max="367">adjustRoot()   updateParentKey()</text>
+<path fill="none" d="M1006 1665V1714" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1023" y="1696.12" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#435F74" data-max="0">非根叶子下溢</text>
+<rect x="874" y="1718" width="265" height="74" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="1006.5" y="1749.48" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="252">fixUnderflow()</text>
+<text x="1006.5" y="1778.46" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#435F74" data-max="252">检查同父兄弟的余量</text>
+<path fill="none" d="M1143 1755H1188" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="1192" y="1707" width="383" height="96" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1383.5" y="1733.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="367">findChildIndex()</text>
+<text x="1383.5" y="1761.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9D4317" data-max="367">adjustRoot()   updateParentKey()</text>
+<text x="1383.5" y="1789.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="367">removeInternalEntry()</text>
+<path fill="none" d="M1006 1796 V1818 H1396 V1856" stroke="#516D85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path fill="none" d="M1006 1818V1856" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1022" y="1844.12" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#435F74" data-max="0">可以借位</text>
+<text x="1412" y="1844.12" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#435F74" data-max="0">无法借位</text>
+<rect x="858" y="1860" width="300" height="74" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1008" y="1888.98" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="284">borrowFromLeft()</text>
+<text x="1008" y="1919.98" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="284">borrowFromRight()</text>
+<rect x="1220" y="1860" width="352" height="74" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1396" y="1888.98" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="336">mergeLeaf()</text>
+<text x="1396" y="1919.98" text-anchor="middle" font-family="Consolas, monospace" font-size="22" font-weight="700" fill="#9D4317" data-max="336">mergeInternal()</text>
+<path fill="none" d="M1007 1937V1959" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path fill="none" d="M1396 1937V1959" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="858" y="1963" width="300" height="104" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1008" y="1991.1333333333332" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9D4317" data-max="284">updateParentKey()</text>
+<text x="1008" y="2021.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9D4317" data-max="284">setSeparator()</text>
+<text x="1008" y="2052.1266666666666" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#132C43" data-max="284">叶子更新索引，内部节点换键</text>
+<rect x="1220" y="1963" width="352" height="104" rx="10" fill="#FBFDFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<text x="1396" y="1990.7933333333333" text-anchor="middle" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#086557" data-max="336">insertLeafEntry() · unlinkLeaf()</text>
+<text x="1396" y="2021.46" text-anchor="middle" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#086557" data-max="336">insertInternalEntry()</text>
+<text x="1396" y="2052.1266666666666" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="500" fill="#132C43" data-max="336">下移分隔键仅用于内部节点</text>
+<path fill="none" d="M870 1755 H849 V1691 H965 V1714" stroke="#9B4390" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#rec)" stroke-dasharray="8 7"/>
+<text x="861" y="1679.44" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#9B4390" data-max="0">合并后向上递归</text>
+<text x="1213" y="1691.78" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="500" fill="#435F74" data-max="0">根节点与最小书号变化分开处理</text>
+<rect x="52" y="2125" width="58" height="40" rx="8" fill="#132C43" stroke="none" stroke-width="1.5"/>
+<text x="81" y="2153.16" text-anchor="middle" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#FFFFFF" data-max="0">04</text>
+<text x="128" y="2155.2" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#132C43" data-max="0">公共函数与退出清理</text>
+<text x="1585" y="2151.8" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="500" fill="#435F74" data-max="0">同名函数在图中按调用场景重复展示，构造函数与系统库调用省略</text>
+<rect x="36" y="2185" width="1568" height="450" rx="17" fill="#FFFFFF" stroke="#D5E1E9" stroke-width="1.5"/>
+<path fill="none" d="M64 2240H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M64 2289H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M64 2338H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M64 2387H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M64 2436H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M64 2485H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M64 2534H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M64 2583H1576" stroke="#D5E1E9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path fill="none" d="M801 2204V2618" stroke="#D5E1E9" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="63" y="2194.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="165" y="2222.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">Search()</text>
+<path fill="none" d="M271 2216H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="2222.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">findLeaf()   findPosition()</text>
+<rect x="63" y="2243.5" width="204" height="43" rx="10" fill="#E5F6F1" stroke="#90D2C1" stroke-width="1.5"/>
+<text x="165" y="2271.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="191">findLeaf()</text>
+<path fill="none" d="M271 2265H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="2271.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">findPosition()</text>
+<rect x="63" y="2292.5" width="204" height="43" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="165" y="2320.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9D4317" data-max="191">updateParentKey()</text>
+<path fill="none" d="M271 2314H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="2320.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9D4317" data-max="370">setSeparator()</text>
+<text x="526" y="2320.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="0">findChildIndex()</text>
+<rect x="63" y="2341.5" width="255" height="43" rx="10" fill="#E5F6F1" stroke="#90D2C1" stroke-width="1.5"/>
+<text x="190.5" y="2369.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="242">BorrowList::append()</text>
+<path fill="none" d="M322 2363H356" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="371" y="2369.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">find()</text>
+<rect x="63" y="2390.5" width="255" height="43" rx="10" fill="#E5F6F1" stroke="#90D2C1" stroke-width="1.5"/>
+<text x="190.5" y="2418.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="242">BorrowList::print()</text>
+<path fill="none" d="M322 2412H356" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="371" y="2418.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">printDate()</text>
+<rect x="63" y="2439.5" width="204" height="43" rx="10" fill="#FFF0E3" stroke="#F0BE97" stroke-width="1.5"/>
+<text x="165" y="2467.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9D4317" data-max="191">adjustRoot()</text>
+<path fill="none" d="M271 2461H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="2467.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">unlinkLeaf()</text>
+<rect x="828" y="2194.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="930" y="2222.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">askInt()</text>
+<path fill="none" d="M1036 2216H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2222.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="370">askText()   parseNumber()</text>
+<rect x="828" y="2243.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="930" y="2271.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">askDate()</text>
+<path fill="none" d="M1036 2265H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2271.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="370">askText()</text>
+<text x="1216" y="2271.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="0">parseDate()</text>
+<rect x="828" y="2292.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="930" y="2320.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">printTree()</text>
+<path fill="none" d="M1036 2314H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2320.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="370">printKeys()</text>
+<text x="1219" y="2320.12" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600" fill="#9B4390" data-max="0">printTree() 递归</text>
+<rect x="828" y="2341.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="930" y="2369.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">printLeafChain()</text>
+<path fill="none" d="M1036 2363H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2369.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="370">printKeys()</text>
+<rect x="828" y="2390.5" width="204" height="43" rx="10" fill="#E5F6F1" stroke="#90D2C1" stroke-width="1.5"/>
+<text x="930" y="2418.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="191">~BPlusTree()</text>
+<path fill="none" d="M1036 2412H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2418.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">clear()</text>
+<path fill="none" d="M1187 2412H1234" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1250" y="2418.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="0">destroyTree()</text>
+<rect x="828" y="2439.5" width="204" height="43" rx="10" fill="#E5F6F1" stroke="#90D2C1" stroke-width="1.5"/>
+<text x="930" y="2467.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="191">~BorrowList()</text>
+<path fill="none" d="M1036 2461H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2467.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">clear()</text>
+<rect x="63" y="2488.5" width="204" height="43" rx="10" fill="#F4F7FA" stroke="#D3DFE7" stroke-width="1.5"/>
+<text x="165" y="2516.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#132C43" data-max="191">借位 · 叶子</text>
+<path fill="none" d="M271 2510H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="2516.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="460">removeLeafEntry()  insertLeafEntry()</text>
+<rect x="63" y="2537.5" width="204" height="43" rx="10" fill="#F4F7FA" stroke="#D3DFE7" stroke-width="1.5"/>
+<text x="165" y="2565.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#132C43" data-max="191">借位 · 内部</text>
+<path fill="none" d="M271 2559H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="2565.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="475">removeInternalEntry()  insertInternalEntry()</text>
+<rect x="63" y="2586.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="165" y="2614.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">loadInitialData()</text>
+<path fill="none" d="M271 2608H305" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="320" y="2614.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">setInsertTrace()</text>
+<rect x="828" y="2488.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="930" y="2516.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">printBook()</text>
+<path fill="none" d="M1036 2510H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2516.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="370">printBookInfo()</text>
+<text x="1274" y="2516.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="0">BorrowList::size_()</text>
+<rect x="828" y="2537.5" width="204" height="43" rx="10" fill="#EBF2FF" stroke="#ADC7EF" stroke-width="1.5"/>
+<text x="930" y="2565.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#1D52A3" data-max="191">printTree()</text>
+<path fill="none" d="M1036 2559H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2565.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="465">Vector::push_back()   Vector::pop_back()</text>
+<rect x="828" y="2586.5" width="204" height="43" rx="10" fill="#E5F6F1" stroke="#90D2C1" stroke-width="1.5"/>
+<text x="930" y="2614.8" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="191">push_back()</text>
+<path fill="none" d="M1036 2608H1070" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1085" y="2614.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="370">reallocate()</text>
+<path fill="none" d="M1226 2608H1256" stroke="#516D85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="1270" y="2614.8" text-anchor="start" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#086557" data-max="0">copyData()</text>
+<text x="55" y="2661.78" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="500" fill="#435F74" data-max="0">借位时，borrowFromLeft() 与 borrowFromRight() 都会按节点类型调用对应的移除和插入函数。退出时 destroyTree() 递归释放图书和节点，借阅链表由析构函数清空。</text>
+</svg>
