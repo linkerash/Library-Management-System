@@ -1,9 +1,3 @@
-/*
- * 图书管理系统（成员 A）
- * 日期、借阅记录、B+ 树节点的基础操作及内存管理。
- * 节点内增删条目只改变 keyCount，是否需要分裂、借位或合并由调用方判断。
- */
-
 #include "base.h"
 #include <cassert>
 #include <cstdio>
@@ -13,120 +7,120 @@ using namespace std;
 
 //-------------------- 约定归还日期 --------------------
 
-// 严格按 YYYY-MM-DD 读取，先检查位数和分隔符，再写入结果。
+//严格按YYYY-MM-DD(年月日的格式)读取，先检查位数和分隔符，再写入结果。
 bool parseDate(const char* text, Date& date) {
-    if (text == nullptr || strlen(text) != 10) return false;
-    for (int i = 0; i < 10; i++) {
-        if (i == 4 || i == 7) {
-            if (text[i] != '-') return false;
-        } else if (text[i] < '0' || text[i] > '9') {
+    if (text==nullptr||strlen(text)!=10) return false;
+    for (int i=0;i<10;i++) {
+        if(i==4||i==7) {
+            if(text[i]!='-') return false;
+        }else if(text[i]<'0'||text[i]>'9') {
             return false;
         }
     }
 
     Date result;
-    if (sscanf(text, "%4d-%2d-%2d", &result.year, &result.month, &result.day) != 3) {
+    if(sscanf(text,"%4d-%2d-%2d",&result.year,&result.month,&result.day)!=3) {
         return false;
     }
-    date = result;
+    date=result;
     return true;
 }
 
 void printDate(const Date& date) {
     char text[40];
-    snprintf(text, sizeof(text), "%04d-%02d-%02d", date.year, date.month, date.day);
-    cout << text;
+    snprintf(text,sizeof(text),"%04d-%02d-%02d",date.year,date.month,date.day);
+    cout<<text;
 }
 
 //-------------------- 借阅信息单向链表 --------------------
 
-BorrowList::BorrowList() : head(nullptr), tail(nullptr), count(0) {}
+BorrowList::BorrowList():head(nullptr),tail(nullptr),count(0) {}
 
-BorrowList::~BorrowList() {
+BorrowList::~BorrowList(){
     clear();
 }
 
-const BorrowNode* BorrowList::find(const char* readerID) const {
-    if (readerID == nullptr) return nullptr;
-    for (const BorrowNode* p = head; p != nullptr; p = p->next) {
-        if (strcmp(p->readerID, readerID) == 0) return p;
+const BorrowNode* BorrowList::find(const char* readerID)const{
+    if(readerID==nullptr)return nullptr;
+    for(const BorrowNode* p=head;p!=nullptr;p=p->next) {
+        if(strcmp(p->readerID,readerID)==0)return p;
     }
     return nullptr;
 }
 
 bool BorrowList::append(const char* readerID, const Date& dueDate) {
     // 书证号不能截断，否则不同读者可能被认成同一个人。
-    if (readerID == nullptr || readerID[0] == '\0') return false;
-    if (strlen(readerID) >= READER_ID_LEN || find(readerID) != nullptr) return false;
+    if(readerID==nullptr||readerID[0]=='\0')return false;
+    if(strlen(readerID)>=READER_ID_LEN||find(readerID)!=nullptr)return false;
 
-    BorrowNode* node = new BorrowNode;
-    strcpy(node->readerID, readerID);
-    node->dueDate = dueDate;
-    node->next = nullptr;
+    BorrowNode* node=new BorrowNode;
+    strcpy(node->readerID,readerID);
+    node->dueDate=dueDate;
+    node->next=nullptr;
 
-    if (tail == nullptr) head = node;
-    else tail->next = node;
-    tail = node;
+    if(tail==nullptr)head=node;
+    else tail->next=node;
+    tail=node;
     count++;
     return true;
 }
 
 bool BorrowList::remove(const char* readerID) {
-    if (readerID == nullptr) return false;
-    BorrowNode* prev = nullptr;
-    BorrowNode* p = head;
-    while (p != nullptr && strcmp(p->readerID, readerID) != 0) {
-        prev = p;
-        p = p->next;
+    if(readerID==nullptr) return false;
+    BorrowNode* prev=nullptr;
+    BorrowNode* p=head;
+    while (p!=nullptr && strcmp(p->readerID,readerID)!=0) {
+        prev=p;
+        p=p->next;
     }
-    if (p == nullptr) return false;
+    if(p==nullptr) return false;
 
-    // 只有一个节点时，删除它需要同时把 head 和 tail 置空。
-    if (prev == nullptr) head = p->next;
-    else prev->next = p->next;
-    if (p == tail) tail = prev;
+    // 只有一个节点时，删除它需要同时把head和tail置空。
+    if(prev==nullptr) head=p->next;
+    else prev->next=p->next;
+    if(p==tail) tail=prev;
 
     delete p;
     count--;
     return true;
 }
 
-bool BorrowList::empty() const {
-    return head == nullptr;
+bool BorrowList::empty()const{
+    return head==nullptr;
 }
 
-int BorrowList::size_() const {
+int BorrowList::size_()const{
     return count;
 }
 
 void BorrowList::clear() {
-    while (head != nullptr) {
-        BorrowNode* p = head;
-        head = head->next;
+    while (head!=nullptr) {
+        BorrowNode* p=head;
+        head=head->next;
         delete p;
     }
-    tail = nullptr;
-    count = 0;
+    tail=nullptr;
+    count=0;
 }
 
-void BorrowList::print() const {
-    if (empty()) {
-        cout << "暂无借阅记录。\n";
+void BorrowList::print()const{
+    if(empty()){
+        cout<<"暂无借阅记录。\n";
         return;
     }
-    for (const BorrowNode* p = head; p != nullptr; p = p->next) {
-        cout << "书证号 " << p->readerID << "    约定归还日期 ";
+    for(const BorrowNode* p=head; p!=nullptr; p=p->next){
+        cout<<"书证号 "<<p->readerID<<"    约定归还日期 ";
         printDate(p->dueDate);
-        cout << '\n';
+        cout<<'\n';
     }
 }
 
 //-------------------- 图书和 B+ 树初始化 --------------------
 
-Book::Book() : bookID(0), title(), author(), available(0), total(0) {}
+Book::Book():bookID(0),title(),author(),available(0),total(0){}
 
 TreeNode::TreeNode(bool leaf)
-    : isLeaf(leaf), keyCount(0), keys(), parent(nullptr),
+    :isLeaf(leaf), keyCount(0), keys(), parent(nullptr),
       children(), books(), prev(nullptr), next(nullptr) {}
 
 BPlusTree::BPlusTree() : root(nullptr), firstLeaf(nullptr), bookCount(0) {}
@@ -144,30 +138,30 @@ TreeNode* BPlusTree::createNode(bool isLeaf) {
 // 在有序关键字数组中二分查找第一个大于或等于 bookID 的位置。
 // 若所有关键字都比它小，返回 keyCount，表示应当插在末尾。
 int BPlusTree::findPosition(const TreeNode* node, int bookID) const {
-    int left = 0, right = node->keyCount;
-    while (left < right) {
-        int mid = left + (right - left) / 2;
-        if (node->keys[mid] < bookID) left = mid + 1;
-        else right = mid;
+    int left=0, right=node->keyCount;
+    while(left<right){
+        int mid=left+(right-left)/2;
+        if (node->keys[mid]<bookID) left=mid+1;
+        else right=mid;
     }
     return left;
 }
 
 TreeNode* BPlusTree::findLeaf(int bookID) const {
-    TreeNode* node = root;
-    while (node != nullptr && !node->isLeaf) {
-        int pos = findPosition(node, bookID);
+    TreeNode* node=root;
+    while(node!=nullptr&&!node->isLeaf){
+        int pos=findPosition(node,bookID);
         // 分隔键是右子树的最小书号，相等时进入右边的孩子。
-        if (pos < node->keyCount && node->keys[pos] == bookID) pos++;
-        node = node->children[pos];
+        if (pos<node->keyCount&&node->keys[pos]==bookID)pos++;
+        node=node->children[pos];
     }
     return node;
 }
 
 int BPlusTree::findChildIndex(const TreeNode* parent, const TreeNode* child) const {
-    if (parent == nullptr || parent->isLeaf || child == nullptr) return -1;
-    for (int i = 0; i <= parent->keyCount; i++) {
-        if (parent->children[i] == child) return i;
+    if (parent==nullptr||parent->isLeaf||child==nullptr)return -1;
+    for(int i=0;i<=parent->keyCount;i++) {
+        if(parent->children[i]==child)return i;
     }
     return -1;
 }
@@ -176,7 +170,7 @@ int BPlusTree::findChildIndex(const TreeNode* parent, const TreeNode* child) con
 
 void BPlusTree::insertLeafEntry(TreeNode* leaf, int pos, Book* book) {
     assert(leaf != nullptr && leaf->isLeaf && book != nullptr);
-    assert(pos >= 0 && pos <= leaf->keyCount && leaf->keyCount < M);
+    assert(pos >= 0 && pos <= leaf->keyCount && leaf->keyCount<M);
 
     // 从后向前腾出位置，书号和对应图书指针始终成对移动。
     for (int i = leaf->keyCount; i > pos; i--) {
@@ -208,8 +202,7 @@ Book* BPlusTree::removeLeafEntry(TreeNode* leaf, int pos) {
 
 // keys[pos] 位于 children[pos] 和 children[pos+1] 之间。
 // 例如分裂后插入右孩子用 pos+1，从左兄弟借来最左孩子用 pos。
-void BPlusTree::insertInternalEntry(TreeNode* node, int pos, int key,
-                                    TreeNode* child, bool rightChild) {
+void BPlusTree::insertInternalEntry(TreeNode* node, int pos, int key,TreeNode* child, bool rightChild) {
     assert(node != nullptr && !node->isLeaf && child != nullptr);
     assert(pos >= 0 && pos <= node->keyCount && node->keyCount < M);
 

@@ -1,10 +1,3 @@
-/*
- * 图书管理系统公共头文件
- * ------------------------------------------------------------
- * base.cpp          成员 A  日期、借阅链表、节点基础操作和内存管理
- * insert_delete.cpp 成员 B  插入、删除及树的动态调整
- * main.cpp          成员 C  查找、升序遍历、树形显示和图书管理业务
- */
 
 #ifndef LIBRARY_BASE_H
 #define LIBRARY_BASE_H
@@ -129,30 +122,29 @@ public:
     }
 };
 
-//-------------------- 日期和借阅信息（成员 A）--------------------
-
+//日期和借阅信息
 struct Date {
     int year;
     int month;
     int day;
 };
 
-// 只检查 YYYY-MM-DD 的格式，不进行日期运算。解析失败时保留原值。
+//检查日期格式是否正确
 bool parseDate(const char* text, Date& date);
 void printDate(const Date& date);
 
 struct BorrowNode {
-    char readerID[READER_ID_LEN];    // 书证号，保留字母和开头的 0
-    Date dueDate;                    // 约定归还日期
+    char readerID[READER_ID_LEN];    //书证号，保留字母和开头的0
+    Date dueDate;                    //约定归还日期
     BorrowNode* next;
 };
 
-// 一种书对应一条单向链表，每个节点代表一本尚未归还的副本。
+//一种书对应一条单向链表，每个节点代表一本尚未归还的副本。
 class BorrowList {
 private:
-    BorrowNode* head;
-    BorrowNode* tail;
-    int count;
+    BorrowNode* head;//头节点
+    BorrowNode* tail;//尾节点
+    int count;//当前借阅数量
 
 public:
     BorrowList();
@@ -162,12 +154,12 @@ public:
     BorrowList(const BorrowList&) = delete;
     BorrowList& operator=(const BorrowList&) = delete;
 
-    const BorrowNode* find(const char* readerID) const;  // 找不到返回 nullptr
-    bool append(const char* readerID, const Date& dueDate);  // 重复书证号不再添加
-    bool remove(const char* readerID);                   // 找到后摘下并释放节点
+    const BorrowNode* find(const char* readerID) const;  //查找
+    bool append(const char* readerID, const Date& dueDate);  //添加
+    bool remove(const char* readerID);                   //删除
     bool empty() const;
     int size_() const;
-    const BorrowNode* first() const { return head; }  // 保存时按借阅顺序读取
+    const BorrowNode* first() const { return head; }  //保存时按借阅顺序读取
     void clear();
     void print() const;
 };
@@ -177,26 +169,26 @@ struct Book {
     char title[TITLE_LEN];           // 书名
     char author[AUTHOR_LEN];         // 作者
     int available;                   // 现存量，即当前可借数量
-    int total;                       // 总库存量，等于 available + borrowList.size_()
+    int total;                       // 总库存量，等于available+borrowList.size_()
     BorrowList borrowList;
 
     Book();                          // 书号和库存置零，书名、作者及借阅链表置空
 };
 
-//-------------------- B+ 树节点（成员 A）--------------------
+//B+树节点
 
 struct TreeNode {
     // 所有节点共用。数组多留一个位置，用于先插入再处理上溢。
     bool isLeaf;
-    int keyCount;                    // 有效关键字的下标为 0 到 keyCount-1
+    int keyCount;                    // 有效关键字的下标为0到keyCount-1
     int keys[M];
-    TreeNode* parent;                // 根节点的 parent 为 nullptr
+    TreeNode* parent;                // 根节点的parent为nullptr
 
-    // 内部节点有 keyCount + 1 个孩子。
-    // keys[i] 等于 children[i+1] 子树的最小书号，查找遇到相等值时向右走。
-    TreeNode* children[M + 1];
+    // 内部节点有keyCount+1个孩子。
+    // keys[i]等于children[i+1]子树的最小书号，查找遇到相等值时向右走。
+    TreeNode* children[M+1];
 
-    // 叶子节点的 keys[i] 与 books[i] 一一对应，移动时必须同步。
+    // 叶子节点的 keys[i]与books[i] 一一对应，移动时必须同步。
     Book* books[M];
     TreeNode* prev;                  // 前一个叶子节点
     TreeNode* next;                  // 后一个叶子节点
