@@ -8,29 +8,44 @@ using namespace std;
 //-------------------- 约定归还日期 --------------------
 
 //严格按YYYY-MM-DD(年月日的格式)读取，先检查位数和分隔符，再写入结果。
+static bool isLeapYear(int year){
+    return year%400==0||(year%4==0&&year%100!=0);
+}
+
+static int daysInMonth(int year, int month) {
+    static const int days[]={
+        0, 31, 28, 31, 30, 31, 30,
+        31, 31, 30, 31, 30, 31
+    };
+
+    if(month<1||month>12) return 0;
+    if(month==2&&isLeapYear(year)) return 29;
+    return days[month];
+}
 bool parseDate(const char* text, Date& date) {
     if (text==nullptr||strlen(text)!=10) return false;
-    for (int i=0;i<10;i++) {
-        if(i==4||i==7) {
-            if(text[i]!='-') return false;
+
+    for (int i=0;i<10;i++){
+        if (i==4||i==7) {
+            if (text[i]!='-')return false;
         }else if(text[i]<'0'||text[i]>'9') {
             return false;
         }
     }
-
     Date result;
-    if(sscanf(text,"%4d-%2d-%2d",&result.year,&result.month,&result.day)!=3) {
+    if (sscanf(text,"%4d-%2d-%2d",&result.year, &result.month, &result.day)!=3) {
         return false;
     }
-    date=result;
+
+    if (result.year<1) return false;
+    if (result.month< 1||result.month>12)return false;
+    if (result.day<1||result.day>daysInMonth(result.year, result.month)) {
+        return false;
+    }
+    date = result;
     return true;
 }
 
-void printDate(const Date& date) {
-    char text[40];
-    snprintf(text,sizeof(text),"%04d-%02d-%02d",date.year,date.month,date.day);
-    cout<<text;
-}
 
 //-------------------- 借阅信息单向链表 --------------------
 
@@ -241,8 +256,8 @@ TreeNode* BPlusTree::removeInternalEntry(TreeNode* node, int pos, bool rightChil
 //-------------------- 叶子节点的双向链表 --------------------
 
 void BPlusTree::linkLeafAfter(TreeNode* prev, TreeNode* leaf) {
-    assert(leaf != nullptr && leaf->isLeaf);
-    assert(prev == nullptr || (prev->isLeaf && prev != leaf));
+    assert(leaf!=nullptr&&leaf->isLeaf);
+    assert(prev==nullptr||(prev->isLeaf && prev!=leaf));
 
     TreeNode* next = prev == nullptr ? firstLeaf : prev->next;
     leaf->prev = prev;

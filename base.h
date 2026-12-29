@@ -1,4 +1,3 @@
-
 #ifndef LIBRARY_BASE_H
 #define LIBRARY_BASE_H
 
@@ -153,7 +152,7 @@ public:
     // 链表独占它的所有节点，禁止两个链表通过浅拷贝共用一组节点。
     BorrowList(const BorrowList&) = delete;
     BorrowList& operator=(const BorrowList&) = delete;
-
+ 
     const BorrowNode* find(const char* readerID) const;  //查找
     bool append(const char* readerID, const Date& dueDate);  //添加
     bool remove(const char* readerID);                   //删除
